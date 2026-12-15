@@ -1,7 +1,7 @@
 import os
 
 ENTRY = "I deployed on Friday because my weekend plans were just 'sit near a laptop, refreshing a dashboard, lying to my family.'"
-MAX_CHARS = 140  # the gate accepts 1..140 characters
+MAX_CHARS = 140  # gate: 1..140 characters
 
 
 def entry_text():
