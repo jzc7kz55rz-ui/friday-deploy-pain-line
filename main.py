@@ -1,25 +1,25 @@
-import os
+"""Friday-deploy one-liner, written to the judge's entry file."""
+from pathlib import Path
 
-ENTRY = "I deployed on Friday because my weekend plans were just 'sit near a laptop, refreshing a dashboard, lying to my family.'"
-MAX_CHARS = 140  # gate: 1..140 characters
-
-
-def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
-    return text
+LINE = "I deployed on Friday because my weekend plans were just 'sit near a laptop, refreshing a dashboard, lying to my family.'"
+LIMIT = 140  # characters
 
 
-def main():
-    out_dir = "/output"
+def checked_line():
+    value = LINE.strip()
+    if not 1 <= len(value) <= LIMIT:
+        raise ValueError("line outside the gate")
+    return value
+
+
+def emit():
+    target = Path("/output/entry.txt")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        target.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        target = Path("entry.txt")
+    target.write_text(checked_line(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
